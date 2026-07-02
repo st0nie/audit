@@ -1,3 +1,15 @@
+audit (1:3.1.2-2deepin8) unstable; urgency=medium
+
+  * fix: use sysconfig instead of removed distutils for python3 bindings.
+    Python 3.12 removed distutils (PEP 632); configure.ac relied on
+    distutils.sysconfig.get_python_lib() to compute py3execdir, which on a
+    python 3.12-only build environment raised ModuleNotFoundError and left
+    py3execdir empty, causing libtool to fail with "only absolute run-paths
+    are allowed" and the package build to abort. Switch to stdlib
+    sysconfig.get_path('posix_prefix') which works on both 3.11 and 3.12.
+
+ -- jiabowen <jiabowen@uniontech.com>  Thu, 02 Jul 2026 16:42:32 +0800
+
 audit (1:3.1.2-2deepin7) unstable; urgency=medium
 
   * feat: support sw64.

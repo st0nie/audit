@@ -8,3 +8,4 @@ DAC_add_nametype.patch
 007-uniontech-add-loongarch-support.patch
 008_uniontech-audit_log_acct_message_add_acct_info.patch
 009-sw-0001-deepin-sw_64-support.patch
+010-fix-python3.12-no-distutils.patch
